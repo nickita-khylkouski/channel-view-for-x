@@ -1,16 +1,23 @@
 ;(() => {
   const defaults = {enabled:true, workspace:'Workspace', compact:true, stars:[], feeds:[]}
   let prefs = {...defaults}, ui, observer, frame, lastPath = '', lastShell = '', paused = false
-  const fonts = []
+  let fontSet
   let refreshTimer = 0
-  function loadFonts() {
-    if(!document.fonts || !chrome.runtime?.getURL || fonts.length)return
-    for(const weight of ['400','700','900']){
-      const url=chrome.runtime.getURL('fonts/lato-latin-'+weight+'-normal.woff2')
-      const face=new FontFace('Channel Lato','url("'+url+'")',{weight,display:'swap'})
-      fonts.push(face)
-      document.fonts.add(face)
-      face.load().catch(()=>console.warn('Channel View could not load its bundled font.'))
+  async function loadFonts() {
+    if(!document.fonts || !chrome.runtime?.sendMessage || fontSet)return
+    const mounted = fontSet = new Set()
+    try {
+      const files=await chrome.runtime.sendMessage({type:'channel-view-fonts'})
+      if(!files || mounted!==fontSet)return
+      for(const [weight,encoded] of Object.entries(files)){
+        const bytes=Uint8Array.from(atob(encoded),c=>c.charCodeAt(0))
+        const face=new FontFace('Channel Lato',bytes,{weight,display:'swap'})
+        mounted.add(face)
+        document.fonts.add(face)
+      }
+      await Promise.all(Array.from(mounted,face=>face.load()))
+    } catch {
+      console.warn('Channel View could not load its bundled fonts.')
     }
   }
   const $ = (selector, scope=document) => scope.querySelector(selector)
@@ -49,7 +56,8 @@
     if(!ui) return
     clearTimeout(refreshTimer)
     refreshTimer=0
-    for(const face of fonts.splice(0))document.fonts.delete(face)
+    for(const face of fontSet||[])document.fonts.delete(face)
+    fontSet=undefined
     ui.host.remove()
     ui = undefined
     lastPath = lastShell = ''

@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Channel View for X",
   "description": "Your X timeline in a Slack-style workspace. Click the toolbar icon to switch back.",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "permissions": [
     "storage"
   ],
@@ -26,16 +26,6 @@
         "timeline.css"
       ],
       "run_at": "document_idle"
-    }
-  ],
-  "web_accessible_resources": [
-    {
-      "resources": [
-        "fonts/*.woff2"
-      ],
-      "matches": [
-        "https://x.com/*"
-      ]
     }
   ]
 }
