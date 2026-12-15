@@ -1,0 +1,11 @@
+{
+  "name": "channel-view-for-x",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/*.test.cjs",
+    "preview": "node tests/preview.cjs"
+  },
+  "devDependencies": {
+    "jsdom": "^26.1.0"
+  }
+}

@@ -1,0 +1,164 @@
+/* Only supported routes opt in. Keep the native scrolling timeline and all hit targets. */
+body[data-cv-mode] {
+  --cv-left: clamp(288px,29vw,358px);
+  --cv-top: 126px;
+  --cv-paper: #fff;
+  --cv-text: #1d1c1d;
+  --cv-sub: #616061;
+  --cv-blue: #1264a3;
+  --cv-hover: #f8f8f8;
+  --cv-edge: #e3e3e3;
+}
+body[data-cv-mode][data-cv-night] {
+  --cv-paper:#1b1d21;
+  --cv-text:#e8e8e9;
+  --cv-sub:#b5b7ba;
+  --cv-blue:#58b7ee;
+  --cv-hover:#222429;
+  --cv-edge:#383b40;
+}
+body[data-cv-mode] {background-color:var(--cv-paper)!important}
+body[data-cv-mode] header[role=banner],
+body[data-cv-mode] main [data-testid=sidebarColumn],
+body[data-cv-mode] [data-testid=GrokDrawerHeader],
+body[data-cv-mode] [data-testid=chat-drawer-main],
+body[data-cv-mode] [data-cv-hidden] {display:none!important}
+body[data-cv-mode] main[role=main],body[data-cv-mode] main:has([data-testid=primaryColumn]) {
+  display:flex!important;flex:0 0 auto!important;
+  margin:var(--cv-top) 0 0 var(--cv-left)!important;
+  width:calc(100% - var(--cv-left))!important;
+  min-width:0!important;max-width:none!important;
+  background-color:var(--cv-paper)!important;
+}
+body[data-cv-mode] main :is(div:has([data-testid=primaryColumn]),[data-testid=primaryColumn]){
+  width:100%!important;max-width:none!important;min-width:0!important;
+  margin:0!important;padding-inline:0!important;border:none!important;
+  background-color:var(--cv-paper)!important;
+}
+body[data-cv-mode] main [data-testid=primaryColumn] > div {background-color:var(--cv-paper)!important}
+body[data-cv-mode] main [data-cv-sticky]{top:var(--cv-top)!important}
+body[data-cv-mode] main [data-testid=cellInnerDiv] > div:has(article[data-testid=tweet]){
+  border-bottom-color:transparent!important;background:var(--cv-paper)!important;
+}
+body[data-cv-mode] main article[data-testid=tweet]{
+  padding-inline:20px!important;
+  background:var(--cv-paper)!important;
+  scroll-margin-top:calc(var(--cv-top) + 64px);
+}
+body[data-cv-mode] main article[data-testid=tweet]:is(:hover,:focus-within) {background:var(--cv-hover)!important}
+body[data-cv-mode] main article[data-testid=tweet] :is([data-testid=tweetText],[data-testid=User-Name],[data-testid=socialContext],[role=group]),
+body[data-cv-mode] main article[data-testid=tweet] :is([data-testid=tweetText],[data-testid=User-Name],[role=group]) :is(span,div,a,time){
+  font-family:"Channel Lato",Lato,"Helvetica Neue",Arial,sans-serif!important;
+}
+body[data-cv-mode] main article[data-testid=tweet] [data-testid=tweetText]{
+  font-size:15px!important;line-height:22px!important;color:var(--cv-text)!important;
+  max-width:min(100%,82ch)!important;overflow-wrap:anywhere;
+}
+body[data-cv-mode] main article[data-testid=tweet] [data-testid=tweetText] a,
+body[data-cv-mode] main article[data-testid=tweet] [data-testid=tweetText] a span,
+body[data-cv-mode] main article[data-testid=tweet] [data-testid=tweet-text-show-more-link]{color:var(--cv-blue)!important}
+body[data-cv-mode] main article [data-testid=User-Name] a time,
+body[data-cv-mode] main article [data-testid=User-Name] [data-cv-handle]{
+  color:var(--cv-sub)!important;font-size:12px!important;
+}
+body[data-cv-mode] main article [data-testid=User-Name] a:not(:has(time)) [dir=auto]:not([data-cv-handle]){color:var(--cv-text)!important}
+body[data-cv-mode] main article [data-testid=Tweet-User-Avatar] :is(div,a,img){border-radius:8px!important}
+body[data-cv-mode] main article [role=group]:has([data-testid=reply]){
+  max-width:465px!important;min-height:26px!important;margin-top:4px!important;
+}
+body[data-cv-mode] main article [role=group] [data-testid=reply] {color:var(--cv-blue)!important}
+body[data-cv-mode] main article [data-cv-discussion]{
+  font:600 13px/22px "Channel Lato",Lato,"Helvetica Neue",Arial,sans-serif!important;color:var(--cv-blue)!important;
+  text-decoration:none;display:inline-flex;align-items:center;gap:5px;align-self:flex-start;
+  margin-top:4px;max-width:100%;
+}
+body[data-cv-mode] main article [data-cv-discussion]:hover{text-decoration:underline}
+body[data-cv-mode] main article [data-cv-media]{max-width:min(100%,var(--cv-preview,350px))!important;border-radius:8px!important}
+body[data-cv-mode] main article :focus-visible {outline:2px solid var(--cv-blue)!important;outline-offset:2px}
+body[data-cv-mode] main [data-testid=primaryColumn] {padding-bottom:86px!important}
+@media(max-width:950px){body[data-cv-mode]{--cv-left:244px}}
+@media(max-width:760px){
+ body[data-cv-mode]{--cv-left:0px;--cv-top:104px}
+ body[data-cv-mode] main article[data-testid=tweet]{padding-inline:12px!important}
+}
+
+body[data-cv-mode] main [data-testid=primaryColumn]>div>div:has(section[role=region]),
+body[data-cv-mode] main [data-testid=primaryColumn]>div>div:has([data-testid=cellInnerDiv]){
+  width:100%!important;max-width:none!important;align-self:stretch!important;
+}
+body[data-cv-mode] main [data-testid=primaryColumn]>div>div:has(section[role=region]){background-color:var(--cv-paper)!important}
+body[data-cv-mode][data-cv-compact] main article [data-testid="card.wrapper"]{
+  max-width:min(100%,318px)!important;border-radius:8px!important;
+}
+body[data-cv-mode] main article [data-testid="card.spineClickTarget"]{max-width:100%!important}
+body[data-cv-mode] main article [data-testid=tweetText]{max-width:min(100%,88ch)!important}
+body[data-cv-mode] main article [data-testid=User-Name] a:has(time){color:var(--cv-sub)!important}
+body[data-cv-mode] main [data-cv-dock]{
+  position:fixed!important;bottom:14px!important;left:calc(var(--cv-left) + 20px)!important;
+  right:20px!important;z-index:3!important;border:1px solid #76777b!important;
+  border-radius:9px!important;overflow:auto!important;
+  background:var(--cv-hover)!important;max-height:40vh!important;
+  width:auto!important;max-width:none!important;
+  box-shadow:0 14px 0 0 var(--cv-paper),0 0 0 7px var(--cv-paper);
+}
+body[data-cv-mode] main [data-cv-dock]:focus-within {border-color:var(--cv-sub)!important}
+body[data-cv-mode] main [data-cv-dock] [data-testid=tweetTextarea_0_label] {font:15px/22px "Channel Lato",Lato,"Helvetica Neue",Arial,sans-serif!important}
+body[data-cv-mode] main [data-cv-dock] [data-testid=toolBar] button:not([data-testid=tweetButtonInline]) {color:var(--cv-sub)!important}
+body[data-cv-mode] main [data-cv-dock] [data-testid=tweetButtonInline] {border-radius:6px!important}
+body[data-cv-mode=home] main [data-testid=primaryColumn]{padding-bottom:170px!important}
+body[data-cv-mode] main article {scroll-margin-bottom:165px!important}
+@media(min-width:920px) and (hover:hover){
+  body[data-cv-mode] main article :has(> [data-cv-discussion] + [role=group]){
+    flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;
+  }
+  body[data-cv-mode] main article [data-cv-discussion]{flex-shrink:0!important;white-space:nowrap}
+  body[data-cv-mode] main article [role=group]:has([data-testid=reply]){
+    opacity:0!important;max-width:380px!important;min-width:0!important;
+  }
+  body[data-cv-mode] main article:is(:hover,:focus-within) [role=group]:has([data-testid=reply]){opacity:1!important}
+}
+@media(max-width:760px),(max-height:570px){
+  body[data-cv-mode] main [data-cv-dock]{display:none!important}
+  body[data-cv-mode=home] main [data-testid=primaryColumn]{padding-bottom:28px!important}
+}
+
+/* X sizes a photo strip from its container. Resize the whole strip together. */
+body[data-cv-mode][data-cv-compact] main article div:has(> div > nav [data-testid="ScrollSnap-List"] [data-cv-media]) {
+  max-width:min(100%,350px)!important;
+}
+body[data-cv-mode][data-cv-compact] main article [data-testid="ScrollSnap-List"] [data-cv-media] {
+  max-width:100%!important;
+}
+body[data-cv-mode] main [data-cv-dock] div:has([data-testid="toolBar"]) {
+  background-color:var(--cv-hover)!important;
+}
+body[data-cv-mode] main [data-cv-dock] [data-testid^="UserAvatar-Container"] :is(a,img,div) {
+  border-radius:8px!important;
+}
+body[data-cv-mode] main article div[role="link"]:has([data-testid="User-Name"]) {
+  max-width:min(100%,680px)!important;
+  border-radius:9px!important;
+}
+
+body[data-cv-mode=thread] main [data-testid^="inline_reply"] > div > div > div,
+body[data-cv-mode=thread] main [data-testid^="inline_reply"] div:has([data-testid="tweetTextarea_0"]) + div,
+body[data-cv-mode=thread] main [data-testid^="inline_reply"] div:has([data-testid="toolBar"]) {
+  background-color:var(--cv-hover)!important;
+}
+body[data-cv-mode=thread] main [data-testid^="inline_reply"] [data-testid^="UserAvatar-Container"] :is(a,img,div) {
+  border-radius:8px!important;
+}
+
+body[data-cv-mode] main article[data-testid=tweet] [data-testid=User-Name] a:not(:has(time)) span:not([data-cv-handle]){
+  font-size:15px!important;line-height:22px!important;
+}
+body[data-cv-mode] main article[data-testid=tweet] [data-testid=User-Name] [data-cv-handle] span{
+  font-size:12px!important;color:var(--cv-sub)!important;
+}
+body[data-cv-mode] main [data-cv-dock] :is([data-testid=tweetTextarea_0], .public-DraftEditorPlaceholder-inner, [data-contents=true]) {
+  font:400 15px/22px "Channel Lato",Lato,"Helvetica Neue",Arial,sans-serif!important;
+}
+body[data-cv-mode] main [data-cv-dock] {
+  border-radius:7px!important;
+  box-shadow:0 22px 0 20px var(--cv-paper),0 0 0 7px var(--cv-paper);
+}

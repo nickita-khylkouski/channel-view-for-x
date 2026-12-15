@@ -1,0 +1,6 @@
+node_modules/
+tests/fixture.html
+evidence/
+
+.DS_Store
+*.zip
